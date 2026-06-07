@@ -1,0 +1,25 @@
+{
+  "name": "finmate",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "services/api-gateway",
+    "services/auth",
+    "services/trading",
+    "services/expense",
+    "services/ai",
+    "services/notification",
+    "services/analytics"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "start": "turbo run start",
+    "docker:compose": "docker-compose -f infra/docker-compose.yml up --build"
+  },
+  "devDependencies": {
+    "turbo": "^1.11.1"
+  }
+}

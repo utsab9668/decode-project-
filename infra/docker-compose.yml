@@ -1,0 +1,95 @@
+version: '3.9'
+services:
+  frontend:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.frontend
+    ports:
+      - '3000:3000'
+    environment:
+      - NODE_ENV=development
+
+  api-gateway:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.service
+    command: npm --prefix services/api-gateway run dev
+    ports:
+      - '4000:4000'
+    environment:
+      - PORT=4000
+      - FRONTEND_URL=http://localhost:3000
+
+  auth-service:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.service
+    command: npm --prefix services/auth run dev
+    ports:
+      - '4100:4100'
+    environment:
+      - PORT=4100
+
+  trading-service:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.service
+    command: npm --prefix services/trading run dev
+    ports:
+      - '4200:4200'
+
+  expense-service:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.service
+    command: npm --prefix services/expense run dev
+    ports:
+      - '4300:4300'
+
+  ai-service:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.service
+    command: npm --prefix services/ai run dev
+    ports:
+      - '4400:4400'
+
+  notification-service:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.service
+    command: npm --prefix services/notification run dev
+    ports:
+      - '4500:4500'
+
+  analytics-service:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.service
+    command: npm --prefix services/analytics run dev
+    ports:
+      - '4600:4600'
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: finmate
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - '6379:6379'
+
+  mongodb:
+    image: mongo:7.0
+    ports:
+      - '27017:27017'
+
+volumes:
+  pgdata:
